@@ -16,7 +16,7 @@
         return (pathname || '/').replace(/\/index\.html$/, '').replace(/\/$/, '') || '/';
     }
 
-    const SHARED_CSS_HREF = '/styles/shared.css?v=20261115c';
+    const SHARED_CSS_HREF = '/styles/shared.css?v=20261127a';
     const pageCache = new Map();
     const prefetchInFlight = new Map();
     const prefetchedAssets = new Set();
@@ -126,9 +126,9 @@
             });
         };
         if ('requestIdleCallback' in window) {
-            requestIdleCallback(runPrefetch, { timeout: 2200 });
+            requestIdleCallback(runPrefetch, { timeout: 4000 });
         } else {
-            setTimeout(runPrefetch, 900);
+            setTimeout(runPrefetch, 2500);
         }
     }
 

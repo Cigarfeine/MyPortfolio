@@ -1299,29 +1299,53 @@
             }
 
             root.classList.remove('is-sharp');
+            const imgSrc = this.canvas.dataset.src || this.el?.src || '';
             this.img = new Image();
-            this.img.src = this.canvas.dataset.src || this.el?.src || '';
 
             const onImgReady = () => {
                 root.classList.add('is-init');
                 this.draw(INITIAL_PIXEL_SIZE);
             };
 
-            this.ready = this.img.decode
-                ? this.img.decode().then(onImgReady).catch(() => {
-                    if (this.img.complete && this.img.naturalWidth) onImgReady();
-                    else root.classList.add('is-sharp');
-                })
-                : new Promise(res => {
-                    this.img.onload = () => { onImgReady(); res(); };
-                    this.img.onerror = () => { root.classList.add('is-sharp'); res(); };
+            const loadAndDecode = () => {
+                if (!this.img.src && imgSrc) {
+                    this.img.src = imgSrc;
+                }
+                return this.img.decode
+                    ? this.img.decode().then(onImgReady).catch(() => {
+                        if (this.img.complete && this.img.naturalWidth) onImgReady();
+                        else root.classList.add('is-sharp');
+                    })
+                    : new Promise(res => {
+                        this.img.onload = () => { onImgReady(); res(); };
+                        this.img.onerror = () => { root.classList.add('is-sharp'); res(); };
+                    });
+            };
+
+            const rectNow = root.getBoundingClientRect();
+            const isNearViewport = rectNow.top < (window.innerHeight + 500);
+            if (isNearViewport || !('IntersectionObserver' in window)) {
+                this.ready = loadAndDecode();
+            } else {
+                this.ready = new Promise(res => {
+                    this.preloadIo = new IntersectionObserver((entries) => {
+                        if (entries.some(e => e.isIntersecting)) {
+                            this.preloadIo?.disconnect();
+                            this.preloadIo = null;
+                            loadAndDecode().then(res);
+                        }
+                    }, { rootMargin: '500px 0px' });
+                    this.preloadIo.observe(root);
                 });
+            }
 
             this.io = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting && entry.intersectionRatio >= 0.12) {
                         this.io.disconnect();
-                        this.ready.then(() => this.play());
+                        this.preloadIo?.disconnect();
+                        this.preloadIo = null;
+                        loadAndDecode().then(() => this.play());
                     }
                 });
             }, { threshold: [0, 0.12, 0.35], rootMargin: '0px 0px -20px 0px' });
@@ -1408,6 +1432,7 @@
 
         destroy() {
             if (this.raf) cancelAnimationFrame(this.raf);
+            this.preloadIo?.disconnect();
             this.io?.disconnect();
             this.ro?.disconnect();
         }
@@ -3020,11 +3045,29 @@
             if (el.__binaryReveal && !el.__binaryReveal.destroyed && el.__binaryReveal.o.src === expectedSrc) {
                 return;
             }
-            new BinaryReveal(el, {
-                src: expectedSrc,
-                primary: '#E8E8E3',
-                bg: '#080807'
-            });
+            const mountBinary = () => {
+                if (el.__binaryReveal && !el.__binaryReveal.destroyed && el.__binaryReveal.o.src === expectedSrc) {
+                    return;
+                }
+                new BinaryReveal(el, {
+                    src: expectedSrc,
+                    primary: '#E8E8E3',
+                    bg: '#080807'
+                });
+            };
+            if ('IntersectionObserver' in window && !el.__binaryLazyObserver) {
+                const io = new IntersectionObserver((entries) => {
+                    if (entries.some(e => e.isIntersecting)) {
+                        io.disconnect();
+                        el.__binaryLazyObserver = null;
+                        mountBinary();
+                    }
+                }, { rootMargin: '450px 0px' });
+                el.__binaryLazyObserver = io;
+                io.observe(el);
+            } else {
+                mountBinary();
+            }
         });
     }
 
@@ -3394,10 +3437,12 @@
             const parent = this.canvas.parentElement;
             if (!parent) return;
             const rect = parent.getBoundingClientRect();
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
             const w = Math.round(rect.width);
             const h = Math.round(rect.height);
             if (w === 0 || h === 0) return;
+
+            this.portrait = h > w;
+            const dpr = this.portrait ? 1 : Math.min(window.devicePixelRatio || 1, 2);
 
             this.canvas.width = w * dpr;
             this.canvas.height = h * dpr;
@@ -3405,7 +3450,6 @@
             this.ctx.scale(dpr, dpr);
             this.width = w;
             this.height = h;
-            this.portrait = h > w;
 
             const heroContent = document.querySelector('.home-hero__content');
             const subtitleEl = document.querySelector('.home-hero__subtitle');
@@ -3433,7 +3477,7 @@
             }
             const rng = createHeroPRNG(7);
             const targetW = portrait ? width * 1.7 : width * 1.25;
-            const cols = portrait ? 260 : 270;
+            const cols = portrait ? 96 : 270;
             const stepX = targetW / cols;
             const fontSize = stepX / 1.25 / 0.6;
             const stepY = fontSize * 1.3;
@@ -3524,7 +3568,7 @@
         buildField() {
             const { width, height, portrait } = this;
             const rng = createHeroPRNG(11);
-            const step = portrait ? width / 32 : width / 64;
+            const step = portrait ? width / 18 : width / 64;
             const cols = Math.ceil(width / step);
             const rows = Math.ceil(height / (step * 1.4));
             const cells = [];
@@ -3640,7 +3684,11 @@
         draw(time, force = false) {
             this.drawCount = (this.drawCount || 0) + 1;
             const cycle = time % 12;
-            const quantTime = prefersReducedMotion ? 1 : (time <= 4.0 ? Math.floor(time * 120) : Math.floor(time * 15));
+            const quantTime = prefersReducedMotion
+                ? 1
+                : (this.portrait
+                    ? (time <= 3.5 ? Math.floor(time * 18) : Math.floor(time * 8))
+                    : (time <= 3.5 ? Math.floor(time * 45) : Math.floor(time * 15)));
             const p = this.pointer;
             const poseKey = [this.open, this.rise, this.contact, this.wave, p.on.toFixed(3), p.x.toFixed(3), p.y.toFixed(3)].join();
 
@@ -3891,6 +3939,8 @@
 
             let handsIsVisible = true;
             let handsTabActive = !document.hidden;
+            let lastHandsDrawMs = 0;
+            let lastScrollPose = '';
 
             function pauseHands() {
                 if (handsRafId) {
@@ -3922,12 +3972,22 @@
                     return;
                 }
 
+                const nowPerf = performance.now();
                 if (handsField.t0 === null || handsField.t0 === undefined) {
-                    handsField.t0 = performance.now();
+                    handsField.t0 = nowPerf;
                     handsField.last = -1;
                 }
 
-                const now = (performance.now() - handsField.t0) / 1000;
+                const scrollPose = `${handsField.rise.toFixed(3)},${handsField.contact.toFixed(3)},${handsField.wave.toFixed(3)}`;
+                const poseChanged = scrollPose !== lastScrollPose;
+                if (handsField.portrait && !poseChanged && (nowPerf - lastHandsDrawMs) < 55) {
+                    handsRafId = requestAnimationFrame(tickHands);
+                    return;
+                }
+                lastScrollPose = scrollPose;
+                lastHandsDrawMs = nowPerf;
+
+                const now = (nowPerf - handsField.t0) / 1000;
 
                 curPointerOn += (targetPointerOn - curPointerOn) * 0.10;
                 curPointerX += (targetPointerX - curPointerX) * 0.12;
@@ -4017,7 +4077,18 @@
 
     window.initHomeSpecificEngines = function initHomeSpecificEngines() {
         initClientsWall();
-        initHomeHandsField();
+        const scheduleHands = () => {
+            if (window.innerWidth <= 991) {
+                setTimeout(initHomeHandsField, 550);
+            } else {
+                initHomeHandsField();
+            }
+        };
+        if ('requestIdleCallback' in window) {
+            requestIdleCallback(scheduleHands, { timeout: 1200 });
+        } else {
+            setTimeout(scheduleHands, 300);
+        }
         initHomeWorksSubBarObserver();
     };
 
@@ -4057,19 +4128,9 @@
     // --- Startup ---
     if (document.readyState === 'loading') {
         window.addEventListener('DOMContentLoaded', () => {
-            if (window.location.pathname === '/' || window.location.pathname === '/index.html') {
-                if (document.documentElement.classList.contains('is-loading')) {
-                    runInitialHomeLoader();
-                }
-            }
             reinitializeAllPageEngines();
         });
     } else {
-        if (window.location.pathname === '/' || window.location.pathname === '/index.html') {
-            if (document.documentElement.classList.contains('is-loading')) {
-                runInitialHomeLoader();
-            }
-        }
         reinitializeAllPageEngines();
     }
 

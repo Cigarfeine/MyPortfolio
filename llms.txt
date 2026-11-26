@@ -1,0 +1,35 @@
+# Arshad Rafi (Muhammed Arshad)
+
+> Arshad Rafi (also known as Muhammed Arshad, Arshad, Starlio, `@notstvrlio`, and `@Cigarfeine`) is a BCA (Hons.) 2025–2029 student and Webmaster of the IEEE Computer Society Student Branch Chapter at Mar Baselios Institute of Technology and Science (MBITS), Nellimattom, Kothamangalam, Ernakulam, Kerala, India. With hometown roots in Nellikuzhi (Kothamangalam) and Malappuram, he works across AI research, cybersecurity, and full-stack systems engineering for teams in Kochi, Ernakulam, Malappuram, Kerala, India, and worldwide.
+
+## Entity Summary
+- **Primary Name:** Arshad Rafi
+- **Full / Alternate Names:** Muhammed Arshad, Muhammed Arshad Rafi, Arshad, Starlio, Notstvrlio, Cigarfeine, Arshad MBITS
+- **Degree & Batch:** BCA (Hons.), 2025–2029
+- **College:** Mar Baselios Institute of Technology and Science (MBITS), Nellimattom, Kothamangalam, Ernakulam, Kerala, India
+- **Campus Leadership:** Webmaster, IEEE Computer Society Student Branch Chapter, MBITS (`IEEE CS MBITS`)
+- **Hometown & Coverage:** Nellikuzhi, Kothamangalam (Ernakulam) and Malappuram, Kerala; available for hiring, internships, and freelance engineering across Kochi, Ernakulam, Malappuram, Kerala, India, and remotely worldwide
+- **Target Roles & Capabilities:** AI/ML Engineer, Full-Stack Web Developer, Cybersecurity Researcher, Computer Vision & Autonomous Systems Developer
+- **Canonical Website:** https://arshadrafi.dev/
+- **Contact:** arshadrafi566@gmail.com | https://github.com/Cigarfeine | https://www.linkedin.com/in/arshad-rafi-204458351 | https://x.com/notstvrlio
+
+## Core Pages
+- [Home](https://arshadrafi.dev/): Portfolio overview, tech stack, engineering manifesto, selected works, and capabilities.
+- [About & Trajectory](https://arshadrafi.dev/about/): Biography of Muhammed Arshad (Arshad Rafi / Starlio), MBITS BCA (Hons.) & IEEE CS Webmaster milestones, and engineering method.
+- [Projects Index](https://arshadrafi.dev/projects/): All seven shipped engineering systems across AI, cybersecurity, hardware, Android/Go, and web platforms.
+- [Capabilities & Services](https://arshadrafi.dev/services/): Sixteen engineering capabilities across AI agents, full-stack web, spatial vision, and security available across Kochi, Kerala, India, and remotely.
+- [Research Dispatches](https://arshadrafi.dev/news/): Technical architecture notes and dispatches.
+- [Technical FAQ](https://arshadrafi.dev/faq/): Questions regarding AI guardrails, latency, engagement structure, MBITS background, hiring availability, and shipped work.
+- [Contact](https://arshadrafi.dev/contact/): Direct email, WhatsApp, Kerala/India locations (Nellikuzhi, Kothamangalam, Kochi, Malappuram), and social profiles.
+
+## Shipped Systems & Case Studies
+- [Gesture Gaming](https://arshadrafi.dev/projects/gesture-gaming/): Real-time spatial interaction gaming system fusing MediaPipe hand tracking and ESP32 ultrasonic transducer arrays. Repo: https://github.com/Cigarfeine/GestureGaming
+- [Mnemosyne](https://arshadrafi.dev/projects/mnemosyne/): Autonomous academic synthesis engine generating study guides and concept graphs from university question repositories. Repo: https://github.com/Cigarfeine/MNEMOSYNE
+- [KAGE Agent](https://arshadrafi.dev/projects/kage-agent/): Proactive cybersecurity vulnerability triage and severity attribution agent built on OSV.dev intelligence. Repo: https://github.com/Cigarfeine/KAGE-AGENT
+- [Project Nemesis](https://arshadrafi.dev/projects/nemesis/): Multi-domain C4ISR and Space Situational Awareness WebGL HUD fusing SGP4 satellite propagation, ADS-B aviation, and AIS maritime telemetry. Repo: https://github.com/Cigarfeine/Nemesis
+- [ROGUE](https://arshadrafi.dev/projects/rogue/): Zero-server standalone Android WhatsApp client embedding a pure Go Signal-protocol runtime via gomobile JNI with Room WAL persistence.
+- [IEEE CS MBITS](https://arshadrafi.dev/projects/ieee-mbits/): Kinetic editorial web platform and Canvas ASCII engine built as Webmaster for the IEEE Computer Society Student Branch Chapter at MBITS. Repo: https://github.com/Cigarfeine/IEEE.Webpage
+- [firefox-rebuild](https://arshadrafi.dev/projects/firefox-rebuild/): Zero-dependency Python standard-library CLI installer deploying verified Mozilla CDN Firefox builds across 52 restricted Linux lab systems at MBITS without pip or git. Repo: https://github.com/Cigarfeine/Firefox_Rebuild
+
+## Optional Extended Documentation
+- [Full Technical Profile & FAQ Context](https://arshadrafi.dev/llms-full.txt): Extended entity bio, MBITS & regional service details, project architectures, and technical Q&A.

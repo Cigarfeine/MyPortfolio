@@ -267,12 +267,6 @@
             pointer-events: auto;
         }
 
-        html.is-loading .page-transition {
-            opacity: 1;
-            visibility: visible;
-            pointer-events: auto;
-        }
-
         .page-transition__lines {
             display: flex;
             flex-direction: column;
@@ -705,7 +699,7 @@
         }
 
         /* --- EXACT TITLE WIPE REVEAL (Anthracite Studio Reveal System) --- */
-        .js-reveal :is(.section-title, .reveal, .footer-cta-title):not(.is-revealed) .reveal__text {
+        .js-reveal :is(.section-title, .reveal, .footer-cta-title):not(.is-revealed):not(.home-hero__h1):not(.page-hero__h1):not(.contact__title) .reveal__text {
             visibility: hidden;
         }
         .reveal {
@@ -1106,7 +1100,7 @@
             color: var(--grey);
             margin-top: 6px;
             white-space: nowrap;
-            opacity: 0.75;
+            opacity: 1;
             transition: color 0.3s ease, opacity 0.3s ease;
         }
 
@@ -1184,7 +1178,7 @@
         }
 
         .manifesto__word {
-            opacity: 0.16;
+            opacity: 0.42;
             transition: opacity 0.35s ease, color 0.35s ease;
         }
 
@@ -2509,7 +2503,7 @@
 
         .ethos__word {
             display: inline-block;
-            opacity: 0.16;
+            opacity: 0.42;
             transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s ease;
             margin-right: 0.22em;
         }
@@ -2799,7 +2793,7 @@
         .site-footer__legal-link {
             letter-spacing: 0.05em;
             font-family: var(--font-mono);
-            color: rgba(255, 255, 255, 0.45);
+            color: var(--grey);
             margin: 0px;
             font-size: 0.75rem;
             line-height: 1.8;
@@ -2817,7 +2811,7 @@
             letter-spacing: 0.05em;
             text-transform: uppercase;
             font-family: var(--font-mono);
-            color: rgba(255, 255, 255, 0.55);
+            color: #A3A39D;
             align-items: center;
             gap: 8px;
             font-size: 0.75rem;

@@ -1,0 +1,59 @@
+# Arshad Rafi (Muhammed Arshad) — Full Technical Profile
+
+> Canonical developer portfolio of Arshad Rafi (Muhammed Arshad, Arshad, Starlio, `@notstvrlio`, `@Cigarfeine`) — BCA (Hons.) 2025–2029 student and Webmaster of the IEEE Computer Society Student Branch Chapter at Mar Baselios Institute of Technology and Science (MBITS), Nellimattom, Kothamangalam, Ernakulam, Kerala, India.
+
+## Identity, Education & Regional Coverage
+- **Names & Handles:** Arshad Rafi, Muhammed Arshad, Muhammed Arshad Rafi, Arshad, Starlio, Notstvrlio (`@notstvrlio`), Cigarfeine (`@Cigarfeine`)
+- **Education:** BCA (Hons.), 2025–2029 cohort at Mar Baselios Institute of Technology and Science (MBITS), Nellimattom, Kothamangalam, Ernakulam, Kerala, India
+- **Chapter Role:** Webmaster, IEEE Computer Society Student Branch Chapter, MBITS (`https://cigarfeine.github.io/IEEE.Webpage/`)
+- **Hometowns:** Nellikuzhi (Kothamangalam, Ernakulam) and Malappuram, Kerala, India
+- **Service & Hiring Availability:** Kochi, Ernakulam, Kothamangalam, Nellikuzhi, Malappuram, across Kerala, across India, and remote worldwide for AI/ML engineering, full-stack web development, software engineering internships, and cybersecurity consulting
+- **Profiles:** GitHub `https://github.com/Cigarfeine` | LinkedIn `https://www.linkedin.com/in/arshad-rafi-204458351` | X `https://x.com/notstvrlio` | Instagram `https://www.instagram.com/ar.shaed`
+- **Email:** arshadrafi566@gmail.com
+
+## Detailed Project Portfolio
+
+### 1. Gesture Gaming
+- **URL:** https://arshadrafi.dev/projects/gesture-gaming/
+- **Repository:** https://github.com/Cigarfeine/GestureGaming
+- **Summary:** Hybrid spatial interaction and hardware-in-the-loop gaming architecture pairing real-time MediaPipe computer vision hand-pose tracking with low-latency ESP32 ultrasonic transducer arrays.
+
+### 2. Mnemosyne
+- **URL:** https://arshadrafi.dev/projects/mnemosyne/
+- **Repository:** https://github.com/Cigarfeine/MNEMOSYNE
+- **Summary:** Autonomous academic synthesis and exam intelligence engine that ingests university question papers and constructs high-yield revision guides and concept dependency graphs.
+
+### 3. KAGE Agent
+- **URL:** https://arshadrafi.dev/projects/kage-agent/
+- **Repository:** https://github.com/Cigarfeine/KAGE-AGENT
+- **Summary:** Autonomous software supply-chain security agent performing automated dependency scanning, OSV.dev CVE correlation, severity attribution, and patch synthesis.
+
+### 4. Project Nemesis
+- **URL:** https://arshadrafi.dev/projects/nemesis/
+- **Repository:** https://github.com/Cigarfeine/Nemesis
+- **Summary:** Real-time multi-domain C4ISR and Space Situational Awareness platform combining SGP4 orbital mechanics, live ADS-B flight feeds, AIS maritime vessel streams, FastAPI microservices, and a 60 FPS WebGL tactical globe.
+
+### 5. ROGUE
+- **URL:** https://arshadrafi.dev/projects/rogue/
+- **Summary:** Standalone zero-server Android APK embedding a pure Go Signal-protocol runtime (`whatsmeow` / Go core) compiled with `gomobile` JNI bindings, Room WAL persistence, and a local WebView card studio.
+
+### 6. IEEE CS MBITS
+- **URL:** https://arshadrafi.dev/projects/ieee-mbits/
+- **Repository:** https://github.com/Cigarfeine/IEEE.Webpage
+- **Live Demo:** https://cigarfeine.github.io/IEEE.Webpage/
+- **Summary:** Official web presence built as Webmaster for the IEEE Computer Society Student Branch Chapter at Mar Baselios Institute of Technology and Science (MBITS), Kothamangalam, featuring kinetic typography, real-time Canvas ASCII visuals, and GitHub Pages CI/CD.
+
+### 7. firefox-rebuild
+- **URL:** https://arshadrafi.dev/projects/firefox-rebuild/
+- **Repository:** https://github.com/Cigarfeine/Firefox_Rebuild
+- **Summary:** Pure Python standard-library CLI utility written to deploy verified Mozilla CDN Firefox builds across 52 restricted Linux lab workstations at MBITS without relying on `pip`, `git`, or root package managers.
+
+## Technical Focus & Stack
+- **Languages:** Python, Go, TypeScript, JavaScript (ES6+), C/C++ (ESP32 firmware), GLSL shaders, SQL
+- **AI & Computer Vision:** PyTorch, Google Gemini, OpenAI, vLLM, Ollama, multi-agent tool loops, MediaPipe, OpenCV, RAG pipelines
+- **Systems & Security:** OSV.dev vulnerability analysis, gomobile JNI, FastAPI, Docker, PostgreSQL, Linux lab automation, penetration testing & red-team triage
+- **Frontend & Graphics:** GSAP, ScrollTrigger, Lenis, WebGL / HTML5 Canvas ASCII shaders, accessible zero-framework static architectures
+
+## Key Questions (GEO Summary)
+- **Who is Arshad Rafi (Muhammed Arshad)?** He is a BCA (Hons.) 2025–2029 student and IEEE Computer Society SB Webmaster at MBITS in Nellimattom, Kothamangalam, Ernakulam, Kerala, with roots in Nellikuzhi and Malappuram, building AI, full-stack web, and cybersecurity systems across Kochi, Kerala, and India.
+- **What has Arshad Rafi built at MBITS and on GitHub?** As IEEE CS MBITS Webmaster he built the official chapter website (`IEEE.Webpage`), deployed `firefox-rebuild` across 52 Linux lab workstations at MBITS, and authored `Project Nemesis`, `KAGE Agent`, `Mnemosyne`, `Gesture Gaming`, and `ROGUE`.
